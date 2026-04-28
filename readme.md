@@ -14,12 +14,10 @@ The proposed rLogCenter loss integrates:
 - **Feature Rescaling**: Introduces a scale parameter to control the norm of deep embeddings
 
 Corresponding to the sections of original paper, this archive has four folders: Datasets, Toy_Examples, Image_Classification and Face_Verification.
-##too large to upload
-#1) Datasets include all the datasets utilized in the paper. In particular, MNIST for toy examples; CIFAR10, CIFAR100 and Tiny ImageNet for image classification;
-#CASIA-WebFace, Labled in the Wild (LFW) and YouTube Face (YTF) for face verification.
-#2) Toy_Examples contains source codes to generate the illustrations. 
-3) Image_Classification contains source codes to reproduce the results of section 4.2. 
-4) Face Verification contains source codes to replicate results of section 4.3
+1) **Datasets** (too large to upload) include all the datasets utilized in the paper. In particular, MNIST for toy examples; CIFAR10, CIFAR100 and Tiny ImageNet for image classification; CASIA-WebFace, Labled in the Wild (LFW) and YouTube Face (YTF) for face verification.
+2) **Toy_Examples** contains source codes to generate the illustrations. 
+3) **Image_Classification** contains source codes to reproduce the results of section 4.2. 
+4) **Face_Verification** contains source codes to replicate results of section 4.3
 
 
 ## 🎯Key Contributions
@@ -29,6 +27,28 @@ Corresponding to the sections of original paper, this archive has four folders: 
 3. **Feature Rescaling**: Geometrically interpretable scale parameter for enhancing inter-class separability
 4. **State-of-the-Art Performance**: Achieves competitive results on both image classification and face verification tasks
 
+## 📁 Project Structure
+
+```
+rLogCenter/
+├── Image_Classification/     # Image classification experiments
+│   ├── cifar10.py           # CIFAR-10 training script
+│   ├── cifar100.py          # CIFAR-100 training script
+│   ├── imagenet.py          # Tiny ImageNet training script
+│   ├── models/              # Model definitions
+│   └── utils/               # Utility functions
+├── Face_Verification/       # Face verification experiments
+│   ├── rLogCenter/          # SphereFace implementation
+│   ├── MYRESNET/            # ResNet implementation
+│   └── preprocess/          # Face preprocessing scripts
+├── requirements.txt         # Required packages
+└── README.md               # This file
+```
+
+
+
+
+## 🛠️Installation
 ### Basic Requirements
 ------------
 
@@ -39,8 +59,7 @@ Corresponding to the sections of original paper, this archive has four folders: 
 
 ------------
 
-## 🛠️Installation
-## Python and Pytorch installation:
+### Python and Pytorch installation:
 Recommend to use Anaconda2. https://www.anaconda.com/distribution/#linux
 For any package need in the codes, just use command (in the case of networking):
 conda install package_name
@@ -48,7 +67,7 @@ conda install package_name
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/rLogCenter.git
+git clone https://github.com/BigFlyTea/rLogCenter.git
 cd rLogCenter
 
 # Install required packages
@@ -62,7 +81,7 @@ Following the official website: https://pytorch.org/get-started/previous-version
 conda install pytorch=0.4.0 cuda80 -c pytorch
 ```
 
-## CUDA installation:
+### CUDA installation:
 Following the official website:https.//docs.nvidia.com/cuda/pdf/CUDA_Installation_Guide_Linux.pdf
 
 
@@ -70,24 +89,24 @@ Following the official website:https.//docs.nvidia.com/cuda/pdf/CUDA_Installatio
  
 
 
-### Image Classification
+## Image Classification
 This is the collection of codes in section 4.2 image classification experiments.
 Thanks to Wei YANG, our image classification codes are modified from his excellent work.
 ## Usage
 After successfully completing the requirments and installation. We can train the CNNs or evaluate rLogCenter based our models.
 
-## Training
+### Training
 Train network from begining.
 We give the commands used for training various CNNs in the original paper. And all the paprameters are set to the values corresponding to the paper.
 --rescale is the paprameter for rescaling deep features 
 --lambda_b is the parameter for balancing the softmax loss and rLogCenter
 To directly run the command, one should change datasets path in the datalodaer firt. Otherwise it will download itself or occurs an error.
 
-## CIFAR-10
-
+#### CIFAR-10
+```python
 # AlexNet
-#ablation
-#softmax
+# ablation
+# softmax
 python cifar100.py -a alexnet --classifier_type L --dataset cifar10  --data /data/dataset/  --checkpoint checkpoints/cifar10/alexnet_softmax --epochs 164 --schedule 81 122 --gamma 0.1 --wd 5e-4  --rescale 1.0 --lambda_b 1e-3 --gpu-id 0
 #center
 python cifar100.py -a alexnet --centerloss True --classifier_type L --dataset cifar10  --data /data/dataset/  --checkpoint checkpoints/cifar10/alexnet_center_1e-3 --epochs 164 --schedule 81 122 --gamma 0.1 --wd 5e-4  --rescale 1.0 --lambda_b 1e-3 --gpu-id 0
@@ -100,8 +119,10 @@ python cifar100.py -a alexnet --classifier_type MCP --dataset cifar10  --data /d
 
 #rLogCenter
 python cifar100.py -a alexnet --dataset cifar10 --classifier_type C --data /data/dataset/  --checkpoint checkpoints/cifar10/alexnet_2e-4_0.3 --epochs 164 --schedule 81 122 --gamma 0.1 --wd 5e-4  --rescale 0.3 --lambda_b 2e-4 --gpu-id 0
+```
 
-# ResNet-20
+#### ResNet-20
+```python
 #rLogCenter
 python cifar10.py -a resnet --depth 20 --data /data/dataset/ --epochs 300 --schedule 150 225 --gamma 0.1 --wd 5e-4 --rescale 0.6 --lambda_b 0.0001 --checkpoint checkpoints/cifar10/resnet-20_1e-4_0.6 --gpu-id 0
 
@@ -112,11 +133,11 @@ python cifar10.py -a resnet --depth 56 --data /data/dataset/ --epochs 300 --sche
 # ResNet-110
 #rLogCenter
 python cifar10.py -a resnet --depth 110 --data /data/dataset/ --epochs 300 --schedule 150 225 --gamma 0.1 --wd 5e-4 --rescale 0.5 --lambda_b 0.00001 --checkpoint checkpoints/cifar10/resnet-110_1e-5_0.5 --gpu-id 0
+```
 
 
-
-## CIFAR-100
-
+#### CIFAR-100
+```python
 # AlexNet
 #ablation
 #softmax
@@ -140,10 +161,10 @@ python cifar100.py -a alexnet --dataset cifar100 --classifier_type C --data /dat
 python cifar100.py -a vgg_like --dataset cifar100 --data /data/dataset/  --dataaug False --checkpoint checkpoints/cifar100/vgg_like_dataaug_1e-5_0.5  --epochs 300 --schedule 150 225 --gamma 0.1 --rescale 0.5 --lambda_b 1e-5 --gpu-id 0
 #with data augmentation
 python cifar100.py -a vgg_like --dataset cifar100 --data /data/dataset/  --dataaug True --checkpoint checkpoints/cifar100/vgg_like_dataaug_1e-5_0.5  --epochs 300 --schedule 150 225 --gamma 0.1 --rescale 0.5 --lambda_b 1e-5 --gpu-id 0
+```
 
-
-## ImageNet
-
+#### ImageNet
+```python
 # ResNet-50
 #softmax
 python imagenet.py -a resnet50 --data /data/dataset/ --classifier_type L --epochs 90 --schedule 31 61 --gamma 0.1 -c checkpoints/imagenet/L/resnet50 --rescale 0.5 --lambda_b 1e-5 --gpu-id 0
@@ -156,11 +177,12 @@ python imagenet.py -a resnet50 --data /data/dataset/ --classifier_type C --epoch
 python imagenet.py -a resnet101 --data /data/dataset/ --classifier_type C --epochs 90 --schedule 31 61 --gamma 0.1 -c checkpoints/imagenet/L/resnet101 --rescale 0.5 --lambda_b 1e-5 --gpu-id 0
 #rLogCenter
 python imagenet.py -a resnet101 --data /data/dataset/ --classifier_type C --epochs 90 --schedule 31 61 --gamma 0.1 -c checkpoints/imagenet/C/resnet101_1e-5_0.5 --rescale 0.5 --lambda_b 1e-5 --gpu-id 0
+```
 
 
-
-##Evaluation
+#### Evaluation
 We provide our training models for evaluation. 
+```python
 ##CIFAR10
 #RESNET20
 python cifar10.py -a resnet --depth 20  --data /data/dataset/  --resume 'path to the model_best.pth.tar' --evaluate --gpu-id 0
@@ -179,30 +201,30 @@ python imagenet.py -a resnet50 --data /data/dataset/  --resume 'path to the chec
 
 #resnet101
 python imagenet.py -a resnet101 --data /data/dataset/  --resume 'path to the checkpoint.pth.tar' --evaluate  --gpu-id 0
+```
 
-
-### Face Verification
+## Face Verification
 This is the collection of codes in section 4.3 face verification experiments.
 Thanks to Weiyang Liu and Yandong Wen, our Face Preprocessing codes are modified from their excellent work.
-## Requirements for Preprocessing
+### Requirements for Preprocessing
 1. Requirements for `Matlab`
 2. Requirements for `Caffe` and `matcaffe` (see: [Caffe installation instructions](http://caffe.berkeleyvision.org/installation.html))
 3. Requirements for `MTCNN` (see: [MTCNN - face detection & alignment](https://github.com/kpzhang93/MTCNN_face_detection_alignment)) 
 
-## Installation
+### Installation
  Build Caffe and matcaffe
 
-    ```Shell
+```bash
     cd ./tools/caffe-sphereface
     # Now follow the Caffe installation instructions here:
     # http://caffe.berkeleyvision.org/installation.html
     make all -j8 && make matcaffe
-    ```
-## Usage
+```
+#### Usage
 
 *After successfully completing the installation, you are ready to run all the following experiments.*
 
-## Preprocessing
+#### Preprocessing
 **Note:** In this part, we assume you are in the directory **`./Face_Verification/preprocess/`**
 1. Download the training set (`CASIA-WebFace`) and test set (`LFW`) and place them in **`data/`**.
 
@@ -229,12 +251,13 @@ Thanks to Weiyang Liu and Yandong Wen, our Face Preprocessing codes are modified
     This will create two folders (**`CASIA-WebFace-112X112/`** and **`lfw-112X112/`**) in the directory of **`result/`**, containing the aligned face images.
 
 
-##rLogCenter
+#### rLogCenter
+```Python
 #Train and evaluate on LFW with SphereFace20
 #softmax loss
 mkdir softmax
 CUDA_VISIBLE_DEVICES=0 python -u main.py --rescale 1.0 --lambda_b 0.0 --save_path ./sphere20/L/  --classifier_type L 2>&1 | tee ./softmax/sphere20_trainlog.log
-
+'''
 #Center loss
 mkdir centerloss
 CUDA_VISIBLE_DEVICES=0 python -u main.py --centerloss True --rescale 1.0 --lambda_b 1e-3 --save_path ./sphere20/Centerloss/  --classifier_type L 2>&1 | tee ./centerloss/sphere20_trainlog.log
@@ -250,8 +273,9 @@ CUDA_VISIBLE_DEVICES=0 python -u main.py --rescale 1.0 --lambda_b 0.0 --save_pat
 #rLogCenter
 mkdir rLogCenter
 CUDA_VISIBLE_DEVICES=0 python -u main.py --rescale 0.6 --lambda_b 1e-3 --save_path ./sphere20/C/1e-3_0.5/  --classifier_type C 2>&1 | tee ./rLogCenter/sphere20_1e-3_0.5_trainlog.log
-
-##MYRESNET
+```
+#### MYRESNET
+```python
 #Train
 #softmax loss
 python IR_train.py --net ir --net_depth 50  --rescale 1.0 --lambda_b 0.0 --classifier_type L --checkpoint ./ir50/L/112_softmax --gpu-id 0
@@ -277,7 +301,7 @@ python IR_train.py --net ir --net_depth 50 --rescale 0.5 --lambda_b 1e-8 --finet
 #Evaluate
 python lfw_eval.py --net ir -depth 50 --model_dir ./ir50/112_1e-4-0.5 --root_path /home/huayue/SPHEREFACE/test/data/lfw-112x112/ --pair /home/huayue/SPHEREFACE/test/data/pairs.txt --gpu-id 0
 python ytf_eval.py --net ir -depth 50 --model_dir ./ir50/112_1e-5_0.6/ --root_dir /home/huayue/SPHEREFACE/test/ --data_name ytf_112_linear_3 --gpu-id 0
-
+```
 
 ## 📊 Experimental Results
 
@@ -298,23 +322,6 @@ python ytf_eval.py --net ir -depth 50 --model_dir ./ir50/112_1e-5_0.6/ --root_di
 | LFW | ResNet-50 | 99.47% | 99.45% |
 | YTF | ResNet-50 | 95.7% | 96.1% |
 
-## 📁 Project Structure
-
-```
-rLogCenter/
-├── Image_Classification/     # Image classification experiments
-│   ├── cifar10.py           # CIFAR-10 training script
-│   ├── cifar100.py          # CIFAR-100 training script
-│   ├── imagenet.py          # Tiny ImageNet training script
-│   ├── models/              # Model definitions
-│   └── utils/               # Utility functions
-├── Face_Verification/       # Face verification experiments
-│   ├── rLogCenter/          # SphereFace implementation
-│   ├── MYRESNET/            # ResNet implementation
-│   └── preprocess/          # Face preprocessing scripts
-├── requirements.txt         # Required packages
-└── README.md               # This file
-```
 
 ## 📚 References
 
