@@ -1,0 +1,75 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Virtual environment
+venv/
+env/
+.env/
+
+# PyTorch
+*.pth
+*.pth.tar
+*.pt
+*.pt.tar
+
+# Checkpoints and models
+checkpoints/
+saved_models/
+*.ckpt
+
+# Logs
+*.log
+logs/
+
+# Data
+data/
+datasets/
+*.csv
+*.txt
+*.json
+
+# Caffe
+caffe.log
+*.caffemodel
+*.prototxt
+
+# CUDA
+*.cu
+*.cuh
+*.o
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.bak
+*.tmp
+
+# Editor
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Docker
+Dockerfile
+docker-compose.yml
+
+# Documentation
+*.pdf
+*.md~
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Misc
+*.rar
+*.zip
+*.tar.gz
+*.7z
