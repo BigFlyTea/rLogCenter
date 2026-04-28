@@ -1,0 +1,7 @@
+1.此处的makefie.config可用
+	Python使用服务器上的python,不要使用自己目录下anaconda
+2.make mattest
+	测试matlab之前需要
+	export LD_LIBRARY_PATH=/usr/lib/x86_64-linux-gnu/:/usr/local/cuda-8.0/lib64
+	export LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libopencv_highgui.so.2.4:/usr/lib/x86_64-linux-gnu/libopencv_imgproc.so.2.4:/usr/lib/x86_64-linux-gnu/libopencv_core.so.2.4:/usr/lib/x86_64-linux-gnu/libstdc++.so.6:/usr/lib/x86_64-linux-gnu/libfreetype.so.6:/home/huayue/usr/lib/libhdf5.so.103:/home/huayue/usr/lib/libopenblas.so.0
+	特别注意LD_PRELOAD中最后的两个，另需要在～/.bashrc中将anaconda注释掉，因为其也有openblas
