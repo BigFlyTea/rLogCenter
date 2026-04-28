@@ -360,5 +360,5 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 ## 📧 Contact
 
 For questions or issues, please contact:
-- Huayue Cai: huayuecai@nudt.edu.cn
+- Huayue Cai: huayuecai@nudt.edu.cn/huayue_cai@163.com
 - Xiang Zhang: zhangxiang08@nudt.edu.cn
