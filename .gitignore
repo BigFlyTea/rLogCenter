@@ -27,7 +27,6 @@ logs/
 
 # Data
 data/
-datasets/
 *.csv
 *.txt
 *.json
@@ -60,7 +59,6 @@ Dockerfile
 docker-compose.yml
 
 # Documentation
-*.pdf
 *.md~
 
 # Build artifacts
