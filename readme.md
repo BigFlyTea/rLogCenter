@@ -20,7 +20,7 @@
 
 ---
 
-## �🔬 Introduction
+## 🔬 Introduction
 
 This archive contains all the materials (codes, scripts, datasets) used to reproduce the results of **rLogCenter**. 
 
@@ -33,15 +33,17 @@ rLogCenter addresses two key challenges in deep learning:
 
 The proposed rLogCenter loss integrates:
 
-- **LogCenter Loss**: Smooths the posterior probability distribution by learning centers in log-probability space
+- **LogCenter Loss**: Smooths the posterior probability distribution by learning centers in log-probability space.
+![图片](Toy_Examples/fig_1_00.png)
 - **Feature Rescaling**: Introduces a scale parameter to control the norm of deep embeddings
+![图片](Toy_Examples/fig_3_00.png)
 
 ### Archive Structure
 
 This repository contains four folders corresponding to different sections of the original paper:
 
 1. **Datasets** (not included due to size): MNIST, CIFAR10, CIFAR100, Tiny ImageNet, CASIA-WebFace, LFW, YTF
-2. **Toy_Examples**: Source codes to generate the illustrations
+2. **Toy_Examples**: Include all the illustrations in the paper
 3. **Image_Classification**: Source codes to reproduce section 4.2 results
 4. **Face_Verification**: Source codes to replicate section 4.3 results
 
@@ -120,6 +122,7 @@ Follow the official guide: [CUDA Installation Guide](https://docs.nvidia.com/cud
 This section contains codes for section 4.2 (image classification experiments). Modified from Wei YANG's excellent work.
 
 ### Training Commands
+Train network from begining. We give the commands used for training various CNNs in the original paper. And all the paprameters are set to the values corresponding to the paper. --rescale is the paprameter for rescaling deep features --lambda_b is the parameter for balancing the softmax loss and rLogCenter To directly run the command, one should change datasets path in the datalodaer firt. Otherwise it will download itself or occurs an error.
 
 #### CIFAR-10
 
@@ -270,22 +273,26 @@ make all -j8 && make matcaffe
 
 ### Preprocessing
 
-**Note:** Execute these steps in `./Face_Verification/preprocess/`
-
-```bash
-# 1. Download datasets
-mv /your_path/CASIA_WebFace data/
-./code/get_lfw.sh
-tar xvf data/lfw.tgz -C data/
-```
-
-```matlab
-% 2. Detect faces using MTCNN (run in Matlab)
-run code/face_detect_demo.m
-
-% 3. Align faces (run in Matlab)
-run code/face_align_demo.m
-```
+**Note:** In this part, we assume you are in the directory **`./Face_Verification/preprocess/`**
+1. Download the training set (`CASIA-WebFace`) and test set (`LFW`) and place them in **`data/`**.
+    ```Shell    
+mv /your_path/CASIA_WebFace  data/  
+./code/get_lfw.sh   
+tar xvf data/lfw.tgz -C data/   
+```    
+Please make sure that the directory of **`data/`** contains two datasets.    
+2. Detect faces and facial landmarks in CAISA-WebFace and LFW datasets using `MTCNN` (see: [MTCNN - face detection & alignment](https://github.com/kpzhang93/MTCNN_face_detection_alignment)).
+    ```Matlab   
+# In Matlab Command Window  
+run code/face_detect_demo.m 
+```    
+This will create a file `dataList.mat` in the directory of **`result/`**.
+3. Align faces to a canonical pose using similarity transformation.
+    ```Matlab   
+# In Matlab Command Window      
+run code/face_align_demo.m      
+```    
+This will create two folders (**`CASIA-WebFace-112X112/`** and **`lfw-112X112/`**) in the directory of **`result/`**, containing the aligned face images.
 
 ### Training Commands
 
